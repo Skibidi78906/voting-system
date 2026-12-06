@@ -8,7 +8,7 @@ public class Kandidat {
 
     public Kandidat(String imya) {
         if (imya == null || imya.isBlank()) {
-            throw new IllegalArgumentException("Imya kandidata ne mojet byt' pustym");
+            throw new IllegalArgumentException("Имя кандидата не может быть пустым");
         }
         this.imya = imya;
     }

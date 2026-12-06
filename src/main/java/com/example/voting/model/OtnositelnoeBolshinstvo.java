@@ -10,7 +10,7 @@ public class OtnositelnoeBolshinstvo implements Metod {
 
     @Override
     public String getImya() {
-        return "Otnositel'noe bol'shinstvo";
+        return "Относительное большинство";
     }
 
     @Override
@@ -30,8 +30,8 @@ public class OtnositelnoeBolshinstvo implements Metod {
 
         Kandidat pobeditel = lidery.get(0);
         String opisanie = lidery.size() > 1
-                ? "Nich'ya mezhdu " + lidery + ", razreshena po alfabetu"
-                : "Lider po pervoy podderzhke: " + pobeditel.getImya() + " (" + maks + " golosov)";
+                ? "Ничья между " + lidery + ", разрешена по алфавиту"
+                : "Лидер по первой поддержке: " + pobeditel.getImya() + " (" + maks + " голосов)";
 
         Set<Kandidat> prodolzhayushie = new LinkedHashSet<>(okrug.getKandidaty());
         TurResult tur = new TurResult(1, ochki, Set.of(), prodolzhayushie, pobeditel, opisanie);

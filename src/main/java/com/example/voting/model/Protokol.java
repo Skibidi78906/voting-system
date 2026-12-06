@@ -51,7 +51,7 @@ public class Protokol {
 
     @Override
     public String toString() {
-        return imyaMetoda + ": pobeditel " + (pobeditel != null ? pobeditel.getImya() : "ne opredelen")
-                + ", turov " + tury.size();
+        return imyaMetoda + ": победитель " + (pobeditel != null ? pobeditel.getImya() : "не определён")
+                + ", туров " + tury.size();
     }
 }

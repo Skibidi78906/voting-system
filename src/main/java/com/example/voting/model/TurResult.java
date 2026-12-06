@@ -74,6 +74,6 @@ public class TurResult {
 
     @Override
     public String toString() {
-        return "Tur " + numerTura + ": " + opisanie;
+        return "Тур " + numerTura + ": " + opisanie;
     }
 }

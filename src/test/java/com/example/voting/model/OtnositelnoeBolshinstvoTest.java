@@ -33,7 +33,7 @@ class OtnositelnoeBolshinstvoTest {
                 bulleten("C", "A")));
 
         assertEquals(kandidat("A"), protokol.getPobeditel());
-        assertTrue(protokol.getTury().get(0).getOpisanie().contains("Nich'ya"));
+        assertTrue(protokol.getTury().get(0).getOpisanie().contains("Ничья"));
     }
 
     @Test

@@ -16,8 +16,8 @@ class PeredavaemyjGolosTest {
 
     @Test
     void perevodGolosoviPobeda() {
-        // 12 bulletenov, bol'shinstvo — 7. Pervyy tur: A=5, B=4, C=3, C isklyuchaetsya,
-        // ego golosa perechodyat k A — A nabiraet 8 i pobedyvaet.
+        // 12 бюллетеней, большинство — 7. Первый тур: A=5, B=4, C=3, C исключается,
+        // его голоса переходят к A — A набирает 8 и побеждает
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
@@ -33,8 +33,8 @@ class PeredavaemyjGolosTest {
 
     @Test
     void istoshennyjeBulleteny() {
-        // 7 bulletenov, bol'shinstvo — 4. Pervyy tur: A=3, C=3, B=1.
-        // Bulleten [B] istoshaya, vtoroy tur A=3, C=3, polnaya nich'ya — ostayetsya A.
+        // 7 бюллетеней, большинство — 4. Первый тур: A=3, C=3, B=1
+        // Бюллетень [B] истощается, второй тур A=3, C=3, полная ничья — остается A
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B"), bulleten("A", "B"), bulleten("A", "B"),
                 bulleten("C", "A", "B"), bulleten("C", "A", "B"), bulleten("C", "A", "B"),
@@ -42,13 +42,13 @@ class PeredavaemyjGolosTest {
 
         assertEquals(kandidat("A"), protokol.getPobeditel());
         assertEquals(3, protokol.getTury().size());
-        assertTrue(protokol.getTury().get(1).getOpisanie().contains("istoshennyh"));
+        assertTrue(protokol.getTury().get(1).getOpisanie().contains("истощённых"));
     }
 
     @Test
     void polnayaNichiyaIsklyucheniy() {
-        // Tri bulletena, maksimum 1, bol'shinstvo — 2. A=B=C=1:
-        // isklyuchayu B i C, ostayetsya A.
+        // Три бюллетеня, максимум 1, большинство — 2. A=B=C=1:
+        // исключаются B и C, остается A.
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B", "C"),
                 bulleten("B", "C", "A"),
@@ -62,8 +62,8 @@ class PeredavaemyjGolosTest {
 
     @Test
     void nulevyeOchkiIsklyuchennyh() {
-        // Isklyuchennyi kandidat daet 0 v tablitse ochkov: minimum skachivaetsya
-        // zhe sredi aktvynyh, inache turas s pustym nastroeniem zaciklivayutsya.
+        // Исключенный кандидат дает 0 в таблице очков: минимум считается
+        // уже среди активных, иначе туры с пустым набором зацикливаются
         Bulleten a = bulleten("A", "B", "C", "D", "E");
         Bulleten b = bulleten("B", "A", "C", "D", "E");
         Bulleten c = bulleten("C", "D", "E", "A", "B");

@@ -27,7 +27,7 @@ class DvaTuraTest {
 
     @Test
     void reshayushchiyTur() {
-        // 12 bulletenov, bol'shinstvo — 7. Pervyy tur: A=5, C=4, B=3 — nikto ne nabral.
+        // 12 бюллетеней, большинство — 7. Первый тур: A=5, C=4, B=3 — никто не набрал
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
@@ -42,13 +42,13 @@ class DvaTuraTest {
 
     @Test
     void nichiyaVPoslednemTur() {
-        // 8 bulletenov, bol'shinstvo — 5. Pervyy tur: A=4, B=4, reshayushchiy tur tozhe 4:4.
+        // 8 бюллетеней, большинство — 5. Первый тур: A=4, B=4, решающий тур тоже 4:4
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B"), bulleten("A", "B"), bulleten("A", "B"), bulleten("A", "B"),
                 bulleten("B", "A"), bulleten("B", "A"), bulleten("B", "A"), bulleten("B", "A")));
 
         assertEquals(2, protokol.getTury().size());
         assertEquals(kandidat("A"), protokol.getPobeditel());
-        assertTrue(protokol.getTury().get(1).getOpisanie().contains("Reshayushchiy tur"));
+        assertTrue(protokol.getTury().get(1).getOpisanie().contains("Решающий тур"));
     }
 }

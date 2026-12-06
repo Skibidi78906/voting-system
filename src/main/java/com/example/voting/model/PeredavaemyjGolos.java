@@ -13,7 +13,7 @@ public class PeredavaemyjGolos implements Metod {
 
     @Override
     public String getImya() {
-        return "Peredavaemyj golos";
+        return "Передаваемый голос";
     }
 
     @Override
@@ -48,10 +48,10 @@ public class PeredavaemyjGolos implements Metod {
                     .orElseThrow();
 
             if (maks >= bolshinstvo) {
-                String opisanie = "Tur " + numerTura + ": " + luchshij.getImya()
-                        + " nabral " + maks + " iz " + vsego + " bulletenov — strogoe bol'shinstvo";
+                String opisanie = "Тур " + numerTura + ": " + luchshij.getImya()
+                        + " набрал " + maks + " из " + vsego + " бюллетеней — строгое большинство";
                 if (istoshennyh > 0) {
-                    opisanie += ", istoshennyh bulletenov: " + istoshennyh;
+                    opisanie += ", истощённых бюллетеней: " + istoshennyh;
                 }
                 tury.add(new TurResult(numerTura, ochki, Set.of(),
                         new LinkedHashSet<>(aktvynye), luchshij, opisanie));
@@ -60,7 +60,7 @@ public class PeredavaemyjGolos implements Metod {
 
             if (aktvynye.size() == 1) {
                 Kandidat poslednij = aktvynye.iterator().next();
-                String opisanie = "Tur " + numerTura + ": ostalsya edinstvennyi kandidat " + poslednij.getImya();
+                String opisanie = "Тур " + numerTura + ": остался единственный кандидат " + poslednij.getImya();
                 tury.add(new TurResult(numerTura, ochki, Set.of(),
                         new LinkedHashSet<>(aktvynye), poslednij, opisanie));
                 return new Protokol(getImya(), tury, poslednij);
@@ -80,13 +80,14 @@ public class PeredavaemyjGolos implements Metod {
             if (isklyuchyony.size() == aktvynye.size()) {
                 Kandidat uezha = minimalnye.get(0);
                 isklyuchyony.remove(uezha);
-                opisanie = "Tur " + numerTura + ": polnaya nich'ya, isklyuchyony vse, krome "
-                        + uezha.getImya() + " (al'favitnyi poryadok)";
+                opisanie = "Тур " + numerTura + ": полная ничья, исключены все, кроме "
+                        + uezha.getImya() + " (алфавитный порядок)";
             } else {
-                opisanie = "Tur " + numerTura + ": isklyuchyony " + isklyuchyony + " (rezul'tat " + min + ")";
+                opisanie = "Тур " + numerTura + ": исключены " + isklyuchyony
+                        + " (результат " + min + ")";
             }
             if (istoshennyh > 0) {
-                opisanie += ", istoshennyh bulletenov: " + istoshennyh;
+                opisanie += ", истощённых бюллетеней: " + istoshennyh;
             }
 
             tury.add(new TurResult(numerTura, ochki, isklyuchyony,

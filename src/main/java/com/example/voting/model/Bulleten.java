@@ -11,11 +11,11 @@ public class Bulleten {
 
     public Bulleten(List<Kandidat> predpochteniya) {
         if (predpochteniya == null || predpochteniya.isEmpty()) {
-            throw new IllegalArgumentException("Bulleten ne mojet byt' pustym");
+            throw new IllegalArgumentException("Бюллетень не может быть пустым");
         }
         Set<Kandidat> edinstvennye = new HashSet<>(predpochteniya);
         if (edinstvennye.size() != predpochteniya.size()) {
-            throw new IllegalArgumentException("V bulletene net dubliruyushchikh kandidatov");
+            throw new IllegalArgumentException("В бюллетене нет дублирующих кандидатов");
         }
         this.predpochteniya = List.copyOf(predpochteniya);
     }

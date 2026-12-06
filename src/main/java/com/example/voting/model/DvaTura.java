@@ -12,7 +12,7 @@ public class DvaTura implements Metod {
 
     @Override
     public String getImya() {
-        return "Dva tura";
+        return "Два тура";
     }
 
     @Override
@@ -29,8 +29,8 @@ public class DvaTura implements Metod {
 
         Kandidat pervyjLider = raspredelienie.get(0).getKey();
         if (raspredelienie.size() == 1) {
-            String opisanie = "Pervyy tur: edinstvennyi kandidat "
-                    + pervyjLider.getImya() + " nabral " + ochkiPervogoTura.get(pervyjLider) + " golosov";
+            String opisanie = "Первый тур: единственный кандидат "
+                    + pervyjLider.getImya() + " набрал " + ochkiPervogoTura.get(pervyjLider) + " голосов";
             TurResult tur = new TurResult(1, ochkiPervogoTura, Set.of(),
                     new LinkedHashSet<>(okrug.getKandidaty()), pervyjLider, opisanie);
             return new Protokol(getImya(), List.of(tur), pervyjLider);
@@ -41,15 +41,15 @@ public class DvaTura implements Metod {
         Set<Kandidat> prodolzhayushie = new LinkedHashSet<>(okrug.getKandidaty());
 
         if (ochkiPervogoTura.get(pervyjLider) >= bolshinstvo) {
-            String opisanie = "Pervyy tur:strogoe bol'shinstvo u "
-                    + pervyjLider.getImya() + " (" + ochkiPervogoTura.get(pervyjLider) + " iz " + vsego + " golosov)";
+            String opisanie = "Первый тур: строгое большинство у "
+                    + pervyjLider.getImya() + " (" + ochkiPervogoTura.get(pervyjLider) + " из " + vsego + " голосов)";
             tury.add(new TurResult(1, ochkiPervogoTura, Set.of(), prodolzhayushie, pervyjLider, opisanie));
             return new Protokol(getImya(), tury, pervyjLider);
         }
 
-        String opisaniePervogo = "Pervyy tur: luchshiy rezul'tat u " + pervyjLider.getImya()
-                + " (" + ochkiPervogoTura.get(pervyjLider) + " golosov), strogoe bol'shinstvo ne nabrano."
-                + " V reshayushchiy tur vyshli " + pervyjLider.getImya() + " i " + vtorojLider.getImya();
+        String opisaniePervogo = "Первый тур: лучший результат у " + pervyjLider.getImya()
+                + " (" + ochkiPervogoTura.get(pervyjLider) + " голосов), строгое большинство не набрано."
+                + " В решающий тур вышли " + pervyjLider.getImya() + " и " + vtorojLider.getImya();
         tury.add(new TurResult(1, ochkiPervogoTura, Set.of(), prodolzhayushie, null, opisaniePervogo));
 
         Map<Kandidat, Integer> ochkiVtorogoTura = nulevyeOchki(okrug);
@@ -74,7 +74,7 @@ public class DvaTura implements Metod {
         isklyuchyony.remove(pervyjLider);
         isklyuchyony.remove(vtorojLider);
 
-        String opisanieFinal = "Reshayushchiy tur: " + pervyjLider.getImya() + " — "
+        String opisanieFinal = "Решающий тур: " + pervyjLider.getImya() + " — "
                 + ochkiVtorogoTura.get(pervyjLider) + ", " + vtorojLider.getImya() + " — "
                 + ochkiVtorogoTura.get(vtorojLider);
         tury.add(new TurResult(2, ochkiVtorogoTura, isklyuchyony, prodolzhayushieFinal, pobeditel, opisanieFinal));

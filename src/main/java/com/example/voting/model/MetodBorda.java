@@ -11,7 +11,7 @@ public class MetodBorda implements Metod {
 
     @Override
     public String getImya() {
-        return "Metod Borda";
+        return "Метод Борда";
     }
 
     @Override
@@ -38,8 +38,8 @@ public class MetodBorda implements Metod {
                 .findFirst()
                 .orElseThrow();
 
-        String opisanie = "Ochki po rangam: luchshiy rezul'tat u " + pobeditel.getImya()
-                + " (" + maks + " ochkov)";
+        String opisanie = "Очки по рангам: лучший результат у " + pobeditel.getImya()
+                + " (" + maks + " очков)";
 
         Set<Kandidat> prodolzhayushie = new LinkedHashSet<>(okrug.getKandidaty());
         TurResult tur = new TurResult(1, ochki, Set.of(), prodolzhayushie, pobeditel, opisanie);

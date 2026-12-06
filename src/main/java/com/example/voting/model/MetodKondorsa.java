@@ -14,7 +14,7 @@ public class MetodKondorsa implements Metod {
 
     @Override
     public String getImya() {
-        return "Metod Kondorsa";
+        return "Метод Кондорсе";
     }
 
     @Override
@@ -75,12 +75,12 @@ public class MetodKondorsa implements Metod {
 
         String opisanie;
         if (pobeditel != null) {
-            opisanie = "Pobeditel' Kondorsa: " + pobeditel.getImya() + " (pobezhdaet vsekh poropno)";
+            opisanie = "Победитель Кондорсе: " + pobeditel.getImya() + " (побеждает всех попарно)";
         } else {
             List<Kandidat> tsirkl = nakhoditTsirkl(pobezhdaet, kandidaty);
             opisanie = tsirkl != null
-                    ? "Paradoks Kondorsa: tsirkl " + opisTsirkla(tsirkl) + ", pobeditelya net"
-                    : "Net pobeditelya Kondorsa: net kandidata, pobezhdayushchego vsekh poropno";
+                    ? "Парадокс Кондорсе: цикл " + opisTsirkla(tsirkl) + ", победителя нет"
+                    : "Нет победителя Кондорсе: нет кандидата, побеждающего всех попарно";
         }
 
         Set<Kandidat> prodolzhayushie = new LinkedHashSet<>(kandidaty);

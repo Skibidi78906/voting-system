@@ -28,11 +28,11 @@ public class Main {
     }
 
     private void run() {
-        System.out.println("Sistemy glasovaniya na odnykh bulletenov (mekhanika, 2 etap)");
-        System.out.println("================================================");
+        System.out.println("Системы голосования на одних бюллетенях (механика, 2 этап)");
+    
         while (true) {
             printMenu();
-            String vybor = readLine("Vybor: ").trim();
+            String vybor = readLine("Выбор: ").trim();
             switch (vybor) {
                 case "1" -> createDistrictManually();
                 case "2" -> generateRandomDistrict();
@@ -40,79 +40,79 @@ public class Main {
                 case "4" -> showComparison();
                 case "5" -> showCondorcetParadox();
                 case "0" -> {
-                    System.out.println("Vykhod.");
+                    System.out.println("Выход.");
                     return;
                 }
-                default -> System.out.println("Neizvestnyi puntik, poprobuyte snova.");
+                default -> System.out.println("Неизвестный пункт, попробуйте снова.");
             }
         }
     }
 
     private void printMenu() {
         System.out.println();
-        System.out.println("1 - sostvorit' okrug ruchno");
-        System.out.println("2 - sgenerirovat' okrug sluchaino (s sem'ej)");
-        System.out.println("3 - provesti glasovanie po vsem metodam");
-        System.out.println("4 - pokazat' sravnitel'nye rezul'taty pobediteley");
-        System.out.println("5 - demonstratsiya paradoksa Kondorsa");
-        System.out.println("0 - vykhod");
+        System.out.println("1 - создать округ вручную");
+        System.out.println("2 - сгенерировать округ случайно (с посевом)");
+        System.out.println("3 - провести голосование по всем методам");
+        System.out.println("4 - показать сравнительные результаты победителей");
+        System.out.println("5 - демонстрация парадокса Кондорсе");
+        System.out.println("0 - выход");
     }
 
     private void createDistrictManually() {
         try {
-            String strokKandidatov = readLine("Kandidati cherez zapechatku (A,B,C): ");
+            String strokKandidatov = readLine("Кандидаты через запятую (A,B,C): ");
             List<Kandidat> kandidaty = Arrays.stream(strokKandidatov.split(","))
                     .map(String::trim)
                     .filter(chast -> !chast.isEmpty())
                     .map(Kandidat::new)
                     .toList();
 
-            int chisloIzbirateley = readInt("Chislo izbirateley: ");
+            int chisloIzbirateley = readInt("Число избирателей: ");
             if (chisloIzbirateley < 0) {
-                System.out.println("Chislo izbirateley ne mojet byt' otrisatsel'nym.");
+                System.out.println("Число избирателей не может быть отрицательным.");
                 return;
             }
 
             List<Izberatel> izberateli = new ArrayList<>();
             for (int i = 1; i <= chisloIzbirateley; i++) {
-                String strokRanga = readLine("Rangovo predpochtenie izbiratelya " + i
+                String strokRanga = readLine("Ранговое предпочтение избирателя " + i
                         + " (A>B>C): ");
                 List<Kandidat> predpochteniya = Arrays.stream(strokRanga.split("[>,]"))
                         .map(String::trim)
                         .filter(chast -> !chast.isEmpty())
                         .map(Kandidat::new)
                         .toList();
-                izberateli.add(new Izberatel("Izberatel' " + i, new Bulleten(predpochteniya)));
+                izberateli.add(new Izberatel("Избиратель " + i, new Bulleten(predpochteniya)));
             }
 
-            tekushchij = new Okrug("Ruchnoy okrug", kandidaty, izberateli);
-            System.out.println("Okrug sostvoren: " + tekushchij);
+            tekushchij = new Okrug("Ручной округ", kandidaty, izberateli);
+            System.out.println("Округ создан: " + tekushchij);
         } catch (IllegalArgumentException e) {
-            System.out.println("Oshibka vvoda: " + e.getMessage());
+            System.out.println("Ошибка ввода: " + e.getMessage());
         }
     }
 
     private void generateRandomDistrict() {
         try {
-            long semya = readLong("Sem'a sluchainosti: ");
-            int chisloKandidatov = readInt("Chislo kandidatov (1-26): ");
-            int chisloIzbirateley = readInt("Chislo izbirateley: ");
+            long semya = readLong("Посев случайности: ");
+            int chisloKandidatov = readInt("Число кандидатов (1-26): ");
+            int chisloIzbirateley = readInt("Число избирателей: ");
 
             GeneratorOkruga generator = new GeneratorOkruga(semya);
-            tekushchij = generator.generit("Sluchainy okrug", chisloKandidatov, chisloIzbirateley);
-            System.out.println("Okrug sostvoren iz sem'i " + semya + ": " + tekushchij);
+            tekushchij = generator.generit("Случайный округ", chisloKandidatov, chisloIzbirateley);
+            System.out.println("Округ создан из посева " + semya + ": " + tekushchij);
         } catch (IllegalArgumentException e) {
-            System.out.println("Oshibka vvoda: " + e.getMessage());
+            System.out.println("Ошибка ввода: " + e.getMessage());
         }
     }
 
     private void runAllMethods() {
         if (tekushchij == null) {
-            System.out.println("Snachala sostvorite okrug (puntik 1 ili 2).");
+            System.out.println("Сначала создайте округ (пункт 1 или 2).");
             return;
         }
         System.out.println();
-        System.out.println("Okrug: " + tekushchij.getImya());
+        System.out.println("Округ: " + tekushchij.getImya());
         Map<String, Protokol> rezultaty = dvigatel.provestiVse(tekushchij);
         for (Protokol protokol : rezultaty.values()) {
             printProtocol(protokol);
@@ -121,19 +121,19 @@ public class Main {
 
     private void showComparison() {
         if (tekushchij == null) {
-            System.out.println("Snachala sostvorite okrug (puntik 1 ili 2).");
+            System.out.println("Сначала создайте округ (пункт 1 или 2).");
             return;
         }
         System.out.println();
-        System.out.println("Sravnitel'nye rezul'taty (odin nabor bulletenov, raznye metody):");
+        System.out.println("Сравнительные результаты (один набор бюллетеней, разные методы):");
         Map<String, Protokol> rezultaty = dvigatel.provestiVse(tekushchij);
         for (Map.Entry<String, Protokol> entry : rezultaty.entrySet()) {
             Kandidat pobeditel = entry.getValue().getPobeditel();
             System.out.println(entry.getKey() + " - "
-                    + (pobeditel != null ? pobeditel.getImya() : "net pobeditelya")
-                    + ", turov " + entry.getValue().getTury().size());
+                    + (pobeditel != null ? pobeditel.getImya() : "нет победителя")
+                    + ", туров " + entry.getValue().getTury().size());
         }
-        System.out.println("Razlichnyh pobediteley: "
+        System.out.println("Различных победителей: "
                 + rezultaty.values().stream()
                         .map(Protokol::getPobeditel)
                         .distinct()
@@ -145,15 +145,15 @@ public class Main {
         Kandidat b = new Kandidat("B");
         Kandidat c = new Kandidat("C");
         Okrug okrug = new Okrug(
-                "Paradoks Kondorsa",
+                "Парадокс Кондорсе",
                 List.of(a, b, c),
                 List.of(
-                        new Izberatel("Izberatel' 1", new Bulleten(List.of(a, b, c))),
-                        new Izberatel("Izberatel' 2", new Bulleten(List.of(b, c, a))),
-                        new Izberatel("Izberatel' 3", new Bulleten(List.of(c, a, b)))));
+                        new Izberatel("Избиратель 1", new Bulleten(List.of(a, b, c))),
+                        new Izberatel("Избиратель 2", new Bulleten(List.of(b, c, a))),
+                        new Izberatel("Избиратель 3", new Bulleten(List.of(c, a, b)))));
 
         System.out.println();
-        System.out.println("Demonstratsiya paradoksa Kondorsa:");
+        System.out.println("Демонстрация парадокса Кондорсе:");
         printProtocol(dvigatel.provesti(new MetodKondorsa(), okrug));
     }
 
@@ -162,15 +162,15 @@ public class Main {
         System.out.println("- " + protokol.getImyaMetoda() + " -");
         for (TurResult tur : protokol.getTury()) {
             System.out.println(tur.getOpisanie());
-            System.out.print("  ochki: ");
+            System.out.print("  очки: ");
             tur.getOchki().forEach((kandidat, ochki) ->
                     System.out.print(kandidat.getImya() + "=" + ochki + " "));
             System.out.println();
             if (!tur.getIsklyuchyony().isEmpty()) {
-                System.out.println("  isklyuchyony: " + tur.getIsklyuchyony());
+                System.out.println("  исключены: " + tur.getIsklyuchyony());
             }
             if (tur.getPobeditel() != null) {
-                System.out.println("  pobeditel': " + tur.getPobeditel().getImya());
+                System.out.println("  победитель: " + tur.getPobeditel().getImya());
             }
         }
     }
@@ -186,7 +186,7 @@ public class Main {
             if (scanner.hasNextInt()) {
                 return scanner.nextInt();
             }
-            System.out.println("Ozhidayetsya chislo.");
+            System.out.println("Ожидается число.");
             scanner.nextLine();
         }
     }
@@ -197,7 +197,7 @@ public class Main {
             if (scanner.hasNextLong()) {
                 return scanner.nextLong();
             }
-            System.out.println("Ozhidayetsya chislo.");
+            System.out.println("Ожидается число.");
             scanner.nextLine();
         }
     }

@@ -9,7 +9,7 @@ public class Izberatel {
 
     public Izberatel(String imya, Bulleten bulleten) {
         if (imya == null || imya.isBlank()) {
-            throw new IllegalArgumentException("Imya izbiratelya ne mojet byt' pustym");
+            throw new IllegalArgumentException("Имя избирателя не может быть пустым");
         }
         this.imya = imya;
         this.bulleten = bulleten;

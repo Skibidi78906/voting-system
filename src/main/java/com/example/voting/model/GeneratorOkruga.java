@@ -25,10 +25,10 @@ public class GeneratorOkruga {
     public Okrug generit(String imya, int chisloKandidatov, int chisloIzbirateley) {
         if (chisloKandidatov < 1 || chisloKandidatov > MAX_KANDIDATOV) {
             throw new IllegalArgumentException(
-                    "Chislo kandidatov dolzhno byt' ot 1 do " + MAX_KANDIDATOV);
+                    "Число кандидатов должно быть от 1 до " + MAX_KANDIDATOV);
         }
         if (chisloIzbirateley < 0) {
-            throw new IllegalArgumentException("Chislo izbirateley ne mojet byt' otrisatsel'nym");
+            throw new IllegalArgumentException("Число избирателей не может быть отрицательным");
         }
 
         List<Kandidat> kandidaty = new ArrayList<>(chisloKandidatov);
@@ -40,7 +40,7 @@ public class GeneratorOkruga {
         for (int i = 1; i <= chisloIzbirateley; i++) {
             List<Kandidat> predpochteniya = new ArrayList<>(kandidaty);
             Collections.shuffle(predpochteniya, random);
-            izberateli.add(new Izberatel("Izberatel' " + i, new Bulleten(predpochteniya)));
+            izberateli.add(new Izberatel("Избиратель " + i, new Bulleten(predpochteniya)));
         }
         return new Okrug(imya, kandidaty, izberateli);
     }

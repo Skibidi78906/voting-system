@@ -18,7 +18,7 @@ class DvigatelTest {
 
     @Test
     void odniBulletenyRaznyePobediteli() {
-        // Glavnyy rezul'tat: odin nabor bulletenov, raznye pobediteli.
+        // Главный результат: один набор бюллетеней, разные победители
         Okrug okrug = okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
@@ -28,11 +28,11 @@ class DvigatelTest {
 
         Map<String, Protokol> rezultaty = dvigatel.provestiVse(okrug);
 
-        assertEquals(kandidat("A"), rezultaty.get("Otnositel'noe bol'shinstvo").getPobeditel());
-        assertEquals(kandidat("C"), rezultaty.get("Dva tura").getPobeditel());
-        assertEquals(kandidat("B"), rezultaty.get("Metod Borda").getPobeditel());
-        assertEquals(kandidat("B"), rezultaty.get("Metod Kondorsa").getPobeditel());
-        assertEquals(kandidat("C"), rezultaty.get("Peredavaemyj golos").getPobeditel());
+        assertEquals(kandidat("A"), rezultaty.get("Относительное большинство").getPobeditel());
+        assertEquals(kandidat("C"), rezultaty.get("Два тура").getPobeditel());
+        assertEquals(kandidat("B"), rezultaty.get("Метод Борда").getPobeditel());
+        assertEquals(kandidat("B"), rezultaty.get("Метод Кондорсе").getPobeditel());
+        assertEquals(kandidat("C"), rezultaty.get("Передаваемый голос").getPobeditel());
         assertEquals(3, rezultaty.values().stream()
                 .map(Protokol::getPobeditel)
                 .distinct()
@@ -45,8 +45,8 @@ class DvigatelTest {
                 okrug("Okrug", bulleten("A", "B"), bulleten("B", "A")));
 
         assertEquals(5, rezultaty.size());
-        assertTrue(rezultaty.containsKey("Otnositel'noe bol'shinstvo"));
-        assertTrue(rezultaty.containsKey("Peredavaemyj golos"));
+        assertTrue(rezultaty.containsKey("Относительное большинство"));
+        assertTrue(rezultaty.containsKey("Передаваемый голос"));
     }
 
     @Test
@@ -80,8 +80,8 @@ class DvigatelTest {
                 }
             }
         }
-        assertNotNull(rezultaty.get("Otnositel'noe bol'shinstvo").getPobeditel());
-        assertNotNull(rezultaty.get("Metod Borda").getPobeditel());
-        assertNotNull(rezultaty.get("Peredavaemyj golos").getPobeditel());
+        assertNotNull(rezultaty.get("Относительное большинство").getPobeditel());
+        assertNotNull(rezultaty.get("Метод Борда").getPobeditel());
+        assertNotNull(rezultaty.get("Передаваемый голос").getPobeditel());
     }
 }

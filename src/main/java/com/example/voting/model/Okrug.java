@@ -14,19 +14,19 @@ public class Okrug {
 
     public Okrug(String imya, List<Kandidat> kandidaty, List<Izberatel> izberateli) {
         if (kandidaty == null || kandidaty.isEmpty()) {
-            throw new IllegalArgumentException("V okruge dolzen byt' hozhe odin kandidat");
+            throw new IllegalArgumentException("В округе должен быть хотя бы один кандидат");
         }
         Set<Kandidat> edinstvennyeKandidaty = new HashSet<>(kandidaty);
         if (edinstvennyeKandidaty.size() != kandidaty.size()) {
-            throw new IllegalArgumentException("V okruge net dubliruyushchikh kandidatov");
+            throw new IllegalArgumentException("В округе нет дублирующих кандидатов");
         }
         for (Izberatel izberatel : izberateli) {
             for (Kandidat kandidat : izberatel.getBulleten().getPredpochteniya()) {
                 if (!edinstvennyeKandidaty.contains(kandidat)) {
                     throw new IllegalArgumentException(
-                            "Bulleten izbiratelya " + izberatel.getImya()
-                                    + " soderzhit kandidata " + kandidat.getImya()
-                                    + ", ne vkhodyashchego v okrug");
+                            "Бюллетень избирателя " + izberatel.getImya()
+                                    + " содержит кандидата " + kandidat.getImya()
+                                    + ", не входящего в округ");
                 }
             }
         }
@@ -77,6 +77,6 @@ public class Okrug {
 
     @Override
     public String toString() {
-        return "Okrug " + imya + ": kandidatov " + kandidaty.size() + ", izbirateley " + izberateli.size();
+        return "Округ " + imya + ": кандидатов " + kandidaty.size() + ", избирателей " + izberateli.size();
     }
 }
