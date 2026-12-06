@@ -1,7 +1,5 @@
 package com.example.voting.model;
 
-import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -21,14 +19,10 @@ public class TurResult {
                      Set<Kandidat> prodolzhayushie,
                      Kandidat pobeditel,
                      String opisanie) {
-        Map<Kandidat, Integer> kopiyaOchkov = new LinkedHashMap<>();
-        for (Map.Entry<Kandidat, Integer> entry : ochki.entrySet()) {
-            kopiyaOchkov.put(entry.getKey(), entry.getValue());
-        }
         this.numerTura = numerTura;
-        this.ochki = Collections.unmodifiableMap(kopiyaOchkov);
-        this.isklyuchyony = Set.copyOf(isklyuchyony);
-        this.prodolzhayushie = Set.copyOf(prodolzhayushie);
+        this.ochki = ochki;
+        this.isklyuchyony = isklyuchyony;
+        this.prodolzhayushie = prodolzhayushie;
         this.pobeditel = pobeditel;
         this.opisanie = opisanie;
     }

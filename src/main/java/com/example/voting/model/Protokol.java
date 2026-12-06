@@ -11,7 +11,7 @@ public class Protokol {
 
     public Protokol(String imyaMetoda, List<TurResult> tury, Kandidat pobeditel) {
         this.imyaMetoda = imyaMetoda;
-        this.tury = List.copyOf(tury);
+        this.tury = tury;
         this.pobeditel = pobeditel;
     }
 

@@ -25,15 +25,11 @@ public class Dvigatel {
         return metod.podschit(okrug);
     }
 
-    public SravnitelnayaTablica provestiVse(Okrug okrug) {
+    public Map<String, Protokol> provestiVse(Okrug okrug) {
         Map<String, Protokol> rezultaty = new LinkedHashMap<>();
         for (Metod metod : metodoy) {
             rezultaty.put(metod.getImya(), metod.podschit(okrug));
         }
-        return new SravnitelnayaTablica(rezultaty);
-    }
-
-    public List<Metod> getMetody() {
-        return metodoy;
+        return rezultaty;
     }
 }

@@ -1,19 +1,19 @@
 package com.example.voting;
 
 import com.example.voting.model.Bulleten;
+import com.example.voting.model.Dvigatel;
+import com.example.voting.model.GeneratorOkruga;
+import com.example.voting.model.Izberatel;
 import com.example.voting.model.Kandidat;
 import com.example.voting.model.MetodKondorsa;
 import com.example.voting.model.Okrug;
-import com.example.voting.model.Dvigatel;
-import com.example.voting.model.GeneratorOkruga;
-import com.example.voting.model.SravnitelnayaTablica;
-import com.example.voting.model.TurResult;
-import com.example.voting.model.Izberatel;
 import com.example.voting.model.Protokol;
+import com.example.voting.model.TurResult;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 public class Main {
@@ -37,7 +37,7 @@ public class Main {
                 case "1" -> createDistrictManually();
                 case "2" -> generateRandomDistrict();
                 case "3" -> runAllMethods();
-                case "4" -> showComparisonTable();
+                case "4" -> showComparison();
                 case "5" -> showCondorcetParadox();
                 case "0" -> {
                     System.out.println("Vykhod.");
@@ -50,12 +50,12 @@ public class Main {
 
     private void printMenu() {
         System.out.println();
-        System.out.println("1 — sostvorit' okrug ruchno");
-        System.out.println("2 — sgenerirovat' okrug sluchaino (s sem'ej)");
-        System.out.println("3 — provesti glasovanie po vsem metodam");
-        System.out.println("4 — pokazat' sravnitel'nuyu tablitsu pobediteley");
-        System.out.println("5 — demonstratsiya paradoksa Kondorsa");
-        System.out.println("0 — vykhod");
+        System.out.println("1 - sostvorit' okrug ruchno");
+        System.out.println("2 - sgenerirovat' okrug sluchaino (s sem'ej)");
+        System.out.println("3 - provesti glasovanie po vsem metodam");
+        System.out.println("4 - pokazat' sravnitel'nye rezul'taty pobediteley");
+        System.out.println("5 - demonstratsiya paradoksa Kondorsa");
+        System.out.println("0 - vykhod");
     }
 
     private void createDistrictManually() {
@@ -113,22 +113,31 @@ public class Main {
         }
         System.out.println();
         System.out.println("Okrug: " + tekushchij.getImya());
-        SravnitelnayaTablica tablica = dvigatel.provestiVse(tekushchij);
-        for (Protokol protokol : tablica.getRezultaty().values()) {
+        Map<String, Protokol> rezultaty = dvigatel.provestiVse(tekushchij);
+        for (Protokol protokol : rezultaty.values()) {
             printProtocol(protokol);
         }
     }
 
-    private void showComparisonTable() {
+    private void showComparison() {
         if (tekushchij == null) {
             System.out.println("Snachala sostvorite okrug (puntik 1 ili 2).");
             return;
         }
         System.out.println();
-        System.out.println("Sravnitel'naya tablitsa (odin nabor bulletenov, raznye metody):");
-        SravnitelnayaTablica tablica = dvigatel.provestiVse(tekushchij);
-        tablica.opis().forEach(System.out::println);
-        System.out.println("Razlichnyh pobediteley: " + tablica.chisloRazlichnyhPobediteley());
+        System.out.println("Sravnitel'nye rezul'taty (odin nabor bulletenov, raznye metody):");
+        Map<String, Protokol> rezultaty = dvigatel.provestiVse(tekushchij);
+        for (Map.Entry<String, Protokol> entry : rezultaty.entrySet()) {
+            Kandidat pobeditel = entry.getValue().getPobeditel();
+            System.out.println(entry.getKey() + " - "
+                    + (pobeditel != null ? pobeditel.getImya() : "net pobeditelya")
+                    + ", turov " + entry.getValue().getTury().size());
+        }
+        System.out.println("Razlichnyh pobediteley: "
+                + rezultaty.values().stream()
+                        .map(Protokol::getPobeditel)
+                        .distinct()
+                        .count());
     }
 
     private void showCondorcetParadox() {
@@ -150,7 +159,7 @@ public class Main {
 
     private void printProtocol(Protokol protokol) {
         System.out.println();
-        System.out.println("— " + protokol.getImyaMetoda() + " —");
+        System.out.println("- " + protokol.getImyaMetoda() + " -");
         for (TurResult tur : protokol.getTury()) {
             System.out.println(tur.getOpisanie());
             System.out.print("  ochki: ");
