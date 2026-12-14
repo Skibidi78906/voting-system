@@ -13,7 +13,7 @@ class MetodBordaTest {
 
     @Test
     void obichnyjPodschet() {
-        // 3 кандидата: 1-е место — 2 очка, 2-е — 1, 3-е — 0
+        // 3 кандидата: 1-е место — 2 очка, 2-е — 1, 3-е — 0.
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("C", "B", "A")));
@@ -35,12 +35,12 @@ class MetodBordaTest {
 
     @Test
     void chastnyjBulletenDopuskaetsya() {
-        // Бюллетени не обязаны содержать всех кандидатов округа
+        // Бюллетени не обязаны содержать всех кандидатов округа.
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B"),
                 bulleten("C", "B")));
 
-        // A=2, B=2, C=2 — тройная ничья, победитель по алфавиту
+        // A=2, B=2, C=2 — тройная ничья, победитель по алфавиту.
         assertEquals(kandidat("A"), protokol.getPobeditel());
     }
 }

@@ -15,7 +15,7 @@ class MetodKondorsaTest {
 
     @Test
     void pobeditelKondorsa() {
-        // 9 бюллетеней: A побеждает B (5:4) и C (9:0), B побеждает C (9:0)
+        // 9 бюллетеней: A побеждает B (5:4) и C (9:0), B побеждает C (9:0).
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"), bulleten("A", "B", "C"),
@@ -29,7 +29,7 @@ class MetodKondorsaTest {
 
     @Test
     void tsirklParadoksKondorsa() {
-        // Три бюллетеня образуют цикл: A > B > C > A
+        // Три бюллетеня образуют цикл: A > B > C > A.
         Protokol protokol = metod.podschit(okrug("Paradoks",
                 bulleten("A", "B", "C"),
                 bulleten("B", "C", "A"),

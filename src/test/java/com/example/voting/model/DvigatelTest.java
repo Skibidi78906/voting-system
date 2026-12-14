@@ -18,7 +18,7 @@ class DvigatelTest {
 
     @Test
     void odniBulletenyRaznyePobediteli() {
-        // Главный результат: один набор бюллетеней, разные победители
+        // Главный результат: один набор бюллетеней, разные победители.
         Okrug okrug = okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),

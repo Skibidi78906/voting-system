@@ -27,7 +27,7 @@ class DvaTuraTest {
 
     @Test
     void reshayushchiyTur() {
-        // 12 бюллетеней, большинство — 7. Первый тур: A=5, C=4, B=3 — никто не набрал
+        // 12 бюллетеней, большинство — 7. Первый тур: A=5, C=4, B=3 — никто не набрал.
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
@@ -42,7 +42,7 @@ class DvaTuraTest {
 
     @Test
     void nichiyaVPoslednemTur() {
-        // 8 бюллетеней, большинство — 5. Первый тур: A=4, B=4, решающий тур тоже 4:4
+        // 8 бюллетеней, большинство — 5. Первый тур: A=4, B=4, решающий тур тоже 4:4.
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B"), bulleten("A", "B"), bulleten("A", "B"), bulleten("A", "B"),
                 bulleten("B", "A"), bulleten("B", "A"), bulleten("B", "A"), bulleten("B", "A")));

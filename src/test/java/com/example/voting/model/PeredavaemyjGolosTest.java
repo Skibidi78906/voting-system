@@ -17,7 +17,7 @@ class PeredavaemyjGolosTest {
     @Test
     void perevodGolosoviPobeda() {
         // 12 бюллетеней, большинство — 7. Первый тур: A=5, B=4, C=3, C исключается,
-        // его голоса переходят к A — A набирает 8 и побеждает
+        // его голоса переходят к A — A набирает 8 и побеждает.
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"), bulleten("A", "B", "C"),
                 bulleten("A", "B", "C"), bulleten("A", "B", "C"),
@@ -33,8 +33,8 @@ class PeredavaemyjGolosTest {
 
     @Test
     void istoshennyjeBulleteny() {
-        // 7 бюллетеней, большинство — 4. Первый тур: A=3, C=3, B=1
-        // Бюллетень [B] истощается, второй тур A=3, C=3, полная ничья — остается A
+        // 7 бюллетеней, большинство — 4. Первый тур: A=3, C=3, B=1.
+        // Бюллетень [B] истощается, второй тур A=3, C=3, полная ничья — остается A.
         Protokol protokol = metod.podschit(okrug("Okrug",
                 bulleten("A", "B"), bulleten("A", "B"), bulleten("A", "B"),
                 bulleten("C", "A", "B"), bulleten("C", "A", "B"), bulleten("C", "A", "B"),
@@ -63,7 +63,7 @@ class PeredavaemyjGolosTest {
     @Test
     void nulevyeOchkiIsklyuchennyh() {
         // Исключенный кандидат дает 0 в таблице очков: минимум считается
-        // уже среди активных, иначе туры с пустым набором зацикливаются
+        // уже среди активных, иначе туры с пустым набором зацикливаются.
         Bulleten a = bulleten("A", "B", "C", "D", "E");
         Bulleten b = bulleten("B", "A", "C", "D", "E");
         Bulleten c = bulleten("C", "D", "E", "A", "B");

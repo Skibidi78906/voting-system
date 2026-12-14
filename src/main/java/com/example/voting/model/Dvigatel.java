@@ -32,4 +32,8 @@ public class Dvigatel {
         }
         return rezultaty;
     }
+
+    public List<Metod> getMetody() {
+        return metodoy;
+    }
 }

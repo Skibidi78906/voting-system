@@ -18,12 +18,18 @@
     </properties>
 
     <dependencies>
-        <!-- Тесты: JUnit 5 (единственная сторонняя библиотека на этом этапе) -->
+        <!-- Тесты: JUnit 5 -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>5.10.2</version>
             <scope>test</scope>
+        </dependency>
+        <!-- JSON: сохранение и загрузка состояния (третий этап) -->
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.11.0</version>
         </dependency>
     </dependencies>
 
