@@ -335,7 +335,9 @@ public class Main {
         while (true) {
             System.out.print(prityazhenie);
             if (scanner.hasNextInt()) {
-                return scanner.nextInt();
+                int result = scanner.nextInt();
+                scanner.nextLine();
+                return result;
             }
             System.out.println("Ожидается число.");
             scanner.nextLine();
@@ -346,7 +348,9 @@ public class Main {
         while (true) {
             System.out.print(prityazhenie);
             if (scanner.hasNextLong()) {
-                return scanner.nextLong();
+                long result = scanner.nextLong();
+                scanner.nextLine();
+                return result;
             }
             System.out.println("Ожидается число.");
             scanner.nextLine();
